@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI-Based Career System">
+  <title>Career.AI | Neural Analysis</title>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div id="app">
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="logo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+          <path d="M3 9h18" />
+          <path d="M9 21V9" />
+        </svg>
+        CAREER.AI
+      </div>
+      <div class="nav-links">
+        <a href="#" class="nav-link active" data-target="home-view">Terminal</a>
+        <a href="#" class="nav-link" data-target="upload-view">Data Input</a>
+        <a href="#" class="nav-link" data-target="career-view">Analysis</a>
+        <a href="#" class="nav-link" data-target="jobs-view">Market</a>
+        <a href="#" class="nav-link" data-target="chat-view">Oracle LLM</a>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- 1. Home Page / Terminal -->
+      <section id="home-view" class="view-state active">
+        <div class="hero-text text-center" style="max-width: 900px; margin: 0 auto; padding-top: 2rem;">
+          <p style="font-family: monospace; letter-spacing: 0.1em; color: var(--primary-accent); margin-bottom: 1rem;">
+            NEURAL ENGINE // VER. 1.0</p>
+          <h1>Synthesize your career trajectory through deep learning.</h1>
+          <p class="mt-4">Autonomous agent processing of unstructured human capital data for optimal market deployment.
+          </p>
+
+          <div class="mt-4" style="display: flex; gap: 1.5rem; justify-content: center; margin-bottom: 4rem;">
+            <button class="btn btn-magic" id="get-started-btn">Initialize Connection</button>
+          </div>
+
+          <!-- Features Grid -->
+          <div class="dashboard-grid">
+            <div class="feature-box">
+              <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.5">
+                  <path d="M12 3v19" />
+                  <path d="M5 10h14" />
+                  <path d="M5 17h14" />
+                </svg></div>
+              <h4>Neural Resume Extraction</h4>
+              <p class="muted">Native document parsing feeds directly into the LLM context window, bypassing legacy
+                third-party ingestion handlers.</p>
+            </div>
+            <div class="feature-box">
+              <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.5">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                  <path d="M2 12h20" />
+                </svg></div>
+              <h4>LLM Predictive Routing</h4>
+              <p class="muted">Market data synthesized to generate precise global employment vectors and exact job
+                application endpoints.</p>
+            </div>
+            <div class="feature-box">
+              <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.5">
+                  <path d="m22 8-6 4 6 4V8Z" />
+                  <rect x="2" y="6" width="14" height="12" rx="2" ry="2" />
+                </svg></div>
+              <h4>Skill-Gap Synthesis</h4>
+              <p class="muted">Dynamic construction of targeted educational materials sourced programmatically via
+                hyper-specific video queries.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Data Input Page -->
+      <form id="upload-view" class="view-state" onsubmit="event.preventDefault();">
+        <div class="hero-text text-center" style="margin-bottom: 2rem;">
+          <h2>Data <span style="color:var(--primary-accent)">Ingestion</span></h2>
+          <p style="font-family: monospace;">Awaiting structured or unstructured human payload.</p>
+        </div>
+        <div class="upload-card">
+          <div class="tabs">
+            <button class="tab active" data-tab="resume">Local Parser</button>
+            <button class="tab" data-tab="skills">Manual Override</button>
+          </div>
+          <div class="tab-content active" id="tab-resume">
+            <div class="drop-zone" id="drop-zone">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path
+                  d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+              </svg>
+              <p>Transfer standard PDF records</p>
+              <input type="file" name="resume" id="file-input" hidden accept=".pdf" />
+              <button class="btn btn-outline" onclick="document.getElementById('file-input').click()">System
+                Browse</button>
+            </div>
+          </div>
+          <div class="tab-content" id="tab-skills">
+            <div class="form-group">
+              <label>Input CSV or Plaintext vectors</label>
+              <textarea id="skills-input" placeholder="e.g. Typescript, Next.js, Kubernetes..." rows="5"></textarea>
+            </div>
+          </div>
+          <!-- API key input removed, relying on .env -->
+          <button class="btn btn-magic w-full" id="analyze-btn" disabled>Commence Inference</button>
+        </div>
+      </form>
+
+      <!-- Loading State -->
+      <section id="analysis-loading" class="view-state">
+        <div class="hero-text text-center">
+          <div class="scanner"></div>
+          <h2 id="loading-msg" style="font-family: monospace; letter-spacing: 0.1em; color: var(--primary-accent);">
+            AGENT ACTIVE</h2>
+          <p class="muted">Establishing secure link to Webhook capabilities...</p>
+          <div class="progress-bar">
+            <div class="progress" id="loading-progress"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Analysis Page -->
+      <section id="career-view" class="view-state">
+        <div class="results-header">
+          <h2 style="margin:0;">Analysis <span style="color:var(--text-secondary)">Complete</span></h2>
+          <button class="btn btn-outline" id="restart-btn-1">Refresh</button>
+        </div>
+        <div class="dashboard-grid">
+          <div class="col-span-3">
+            <h3 style="font-family: monospace;">// IDENTIFIED_MATRICES</h3>
+            <div class="skills-grid" id="skills-container" style="margin-bottom: 2rem;">
+              <p class="muted">No data</p>
+            </div>
+            <div
+              style="padding: 1.5rem; background: rgba(0,240,255,0.02); border-left: 2px solid var(--primary-accent);">
+              <strong style="color: var(--primary-accent); text-transform: uppercase;">System Identified Gap:</strong>
+              <span id="gap-text" style="display: block; margin-top: 0.5rem;">N/A</span>
+            </div>
+          </div>
+          <div class="col-span-3 mt-4">
+            <h3 style="font-family: monospace;">// PREDICTED_TRAJECTORIES</h3>
+            <ul class="path-list" id="paths-list">
+              <p class="muted">No data</p>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Jobs Page -->
+      <section id="jobs-view" class="view-state">
+        <div class="results-header">
+          <h2 style="margin:0;">Market <span style="color:var(--text-secondary)">Deployment</span></h2>
+          <button class="btn btn-outline" id="restart-btn-2">Refresh</button>
+        </div>
+        <div class="dashboard-grid">
+          <div class="col-span-3">
+            <h3 style="font-family: monospace;">// ACTIVE_ENDPOINTS</h3>
+            <div class="jobs-list" id="jobs-container">
+              <p class="muted">Awaiting analysis payload.</p>
+            </div>
+          </div>
+          <div class="col-span-3 mt-4">
+            <h3 style="font-family: monospace;">// KNOWLEDGE_ACQUISITION</h3>
+            <div class="courses-list" id="courses-container">
+              <p class="muted">Awaiting analysis payload.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Chat Page -->
+      <section id="chat-view" class="view-state">
+        <div class="hero-text text-center" style="margin-bottom: 2rem;">
+          <h2>Oracle <span style="color:var(--primary-accent)">LLM</span></h2>
+          <p style="font-family: monospace;">Direct pipeline to analytical subsystem</p>
+        </div>
+        <div class="chat-container">
+          <div class="chat-messages" id="full-chat-messages">
+            <div class="message ai">Initializing context memory. How may I assist in your career augmentation process?
+            </div>
+          </div>
+          <div class="chat-input-area">
+            <input type="text" id="full-chat-input" placeholder="Query Oracle..." style="flex: 1;" />
+            <button id="full-send-btn" class="btn btn-magic" style="margin:0; padding: 0 2rem;">Transmit</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
